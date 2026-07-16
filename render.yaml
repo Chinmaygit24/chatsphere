@@ -1,0 +1,23 @@
+# Render.com Blueprint — deploys the Spring Boot backend + a free Postgres DB.
+# On Render: New -> Blueprint -> point to this repo.
+services:
+  - type: web
+    name: chatapp-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: chatapp-db
+          property: connectionString
+      - key: DATABASE_DRIVER
+        value: org.postgresql.Driver
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        value: https://your-app.netlify.app
+databases:
+  - name: chatapp-db
+    plan: free

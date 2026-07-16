@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: realtime-chat-app
+
+  # ---- Default: H2 in-memory (used when no DATABASE_URL env var is set) ----
+  datasource:
+    url: ${DATABASE_URL:jdbc:h2:mem:chatdb;DB_CLOSE_DELAY=-1}
+    username: ${DATABASE_USERNAME:sa}
+    password: ${DATABASE_PASSWORD:}
+    driver-class-name: ${DATABASE_DRIVER:org.h2.Driver}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+server:
+  port: ${PORT:8080}
+
+jwt:
+  secret: ${JWT_SECRET:this-is-a-dev-only-secret-change-it-in-production-min-256-bits}
+  expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+
+cors:
+  allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173}
+
+logging:
+  level:
+    com.chatapp: INFO
